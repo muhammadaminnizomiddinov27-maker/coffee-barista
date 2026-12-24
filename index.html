@@ -227,28 +227,30 @@ body{background:var(--bg);color:var(--ink);font-family:var(--display);line-heigh
   var NAME={E:'espresso',M:'sut',F:"ko'pik",W:'suv',C:'shokolad',S:'sirop',K:'qaymoq',I:'muz'};
   var DOT={E:'radial-gradient(circle at 35% 30%,#6b3a1c,#2a1409)',M:'radial-gradient(circle at 35% 30%,#fff7ea,#e6d2b4)',F:'radial-gradient(circle at 35% 30%,#fff,#efe6d8)',W:'radial-gradient(circle at 35% 30%,#eaf6fc,#9cc3d6)',C:'radial-gradient(circle at 35% 30%,#7a4228,#2c140a)',S:'radial-gradient(circle at 35% 30%,#f0c060,#a8681c)',K:'radial-gradient(circle at 35% 30%,#fffbe8,#ecdcb0)',I:'radial-gradient(circle at 35% 30%,#f4fcff,#b4dcee)'};
   var GL={
-    cup:{n:'Finjon',WB:44,WT:62,H:110,cap:120,handle:true},
-    mug:{n:'Krujka',WB:56,WT:62,H:138,cap:250,handle:true},
+    cup:{n:'Finjon',WB:44,WT:62,H:110,cap:90,handle:true},
+    mug:{n:'Krujka',WB:56,WT:62,H:138,cap:240,handle:true},
     glass:{n:'Baland stakan',WB:40,WT:56,H:176,cap:300,handle:false}
   };
   var RECIPES=[
-    {n:'Espresso',g:'cup',l:[['E',.45]]},
-    {n:'Doppio',g:'cup',l:[['E',.70]]},
-    {n:'Makiato',g:'cup',l:[['E',.45],['F',.15]]},
-    {n:'Kortado',g:'cup',l:[['E',.35],['M',.35]]},
-    {n:'Americano',g:'mug',l:[['E',.25],['W',.55]]},
-    {n:'Kapuchino',g:'mug',l:[['E',.28],['M',.28],['F',.28]]},
-    {n:'Flat white',g:'mug',l:[['E',.30],['M',.50]]},
-    {n:'Mokka',g:'mug',l:[['E',.25],['C',.20],['M',.30],['F',.10]]},
-    {n:'Issiq shokolad',g:'mug',l:[['C',.35],['M',.45],['F',.12]]},
-    {n:'Latte',g:'glass',l:[['E',.22],['M',.60]]},
-    {n:'Raf',g:'glass',l:[['E',.25],['K',.20],['M',.35]]},
-    {n:'Karamel latte',g:'glass',l:[['S',.12],['E',.20],['M',.50]]},
-    {n:'Vanilli latte',g:'glass',l:[['S',.10],['E',.22],['M',.50]]},
-    {n:'Muzli latte',g:'glass',l:[['I',.30],['E',.20],['M',.35]]},
-    {n:'Muzli americano',g:'glass',l:[['I',.30],['E',.20],['W',.35]]},
-    {n:'Muzli mokka',g:'glass',l:[['I',.25],['C',.15],['E',.20],['M',.30]]}
+    {n:'Espresso',g:'cup',l:[['E',30]]},
+    {n:'Doppio',g:'cup',l:[['E',60]]},
+    {n:'Makiato',g:'cup',l:[['E',30],['F',15]]},
+    {n:'Kortado',g:'cup',l:[['E',30],['M',30]]},
+    {n:'Americano',g:'mug',l:[['E',60],['W',120]]},
+    {n:'Kapuchino',g:'mug',l:[['E',30],['M',60],['F',60]]},
+    {n:'Flat white',g:'mug',l:[['E',60],['M',110]]},
+    {n:'Mokka',g:'mug',l:[['E',30],['C',30],['M',120],['F',20]]},
+    {n:'Issiq shokolad',g:'mug',l:[['C',30],['M',150],['F',20]]},
+    {n:'Latte',g:'glass',l:[['E',30],['M',210]]},
+    {n:'Raf',g:'glass',l:[['E',30],['K',100],['M',80]]},
+    {n:'Karamel latte',g:'glass',l:[['S',20],['E',30],['M',200]]},
+    {n:'Vanilli latte',g:'glass',l:[['S',20],['E',30],['M',200]]},
+    {n:'Muzli latte',g:'glass',l:[['I',100],['E',30],['M',150]]},
+    {n:'Muzli americano',g:'glass',l:[['I',100],['E',60],['W',120]]},
+    {n:'Muzli mokka',g:'glass',l:[['I',80],['C',30],['E',30],['M',140]]}
   ];
+  // yuqoridagi miqdorlar ml da; chizish va hisoblash uchun stakan ulushiga o'tkaziladi
+  RECIPES.forEach(function(r){r.l=r.l.map(function(x){return [x[0],x[1]/GL[r.g].cap];});});
   function capOf(r){return GL[r.g].cap;}
   function mlOf(r,c){return Math.round(c*capOf(r));}
   function recipeText(r){return r.l.map(function(x){return NAME[x[0]]+' '+mlOf(r,x[1])+' ml';}).join(' + ');}
