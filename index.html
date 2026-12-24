@@ -32,7 +32,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--display);line-heigh
 .scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding-bottom:6px;scrollbar-width:none}
 .scroll::-webkit-scrollbar{display:none}
 .head{display:flex;align-items:center;gap:10px}
-.head h2{margin:0;font-size:1.25rem;font-weight:800;flex:1}
+.head h2{margin:0;font-size:1.1rem;text-align:right;font-weight:800;flex:1}
 .back{font:inherit;font-weight:800;border:2px solid var(--line);background:#1d130dcc;color:var(--ink);border-radius:12px;padding:6px 12px;cursor:pointer}
 .brand{text-align:center;padding-top:6px}
 .brand h1{margin:6px 0 0;font-size:1.9rem;letter-spacing:.05em;font-weight:800;color:var(--gold);text-shadow:0 3px 16px #000}
@@ -136,25 +136,26 @@ body{background:var(--bg);color:var(--ink);font-family:var(--display);line-heigh
 
 <!-- CARDS -->
 <section class="screen" id="s-card">
-  <div class="head"><button class="back" data-back type="button">‹</button><h2>Kofelar menyusi</h2></div>
+  <div class="head"><button class="back" data-back type="button">‹ Orqaga</button><h2>Kofelar menyusi</h2></div>
   <div class="scroll" id="cards"></div>
 </section>
 
 <!-- BOARD -->
 <section class="screen" id="s-board">
-  <div class="head"><button class="back" data-back type="button">‹</button><h2 id="bt">Reyting</h2></div>
+  <div class="head"><button class="back" data-back type="button">‹ Orqaga</button><h2 id="bt">Reyting</h2></div>
   <div class="tabs"><button class="tab on" id="t-play" type="button">O'yin</button><button class="tab" id="t-chal" type="button">Challenge</button></div>
   <div class="scroll" id="rows"></div>
 </section>
 
 <!-- STATS -->
 <section class="screen" id="s-stat">
-  <div class="head"><button class="back" data-back type="button">‹</button><h2>Statistika</h2></div>
+  <div class="head"><button class="back" data-back type="button">‹ Orqaga</button><h2>Statistika</h2></div>
   <div class="scroll"><div class="stats" id="stats"></div><div class="note">Natijalar shu telefonda saqlanadi.</div></div>
 </section>
 
 <!-- PLAY -->
 <section class="screen" id="s-play">
+  <div class="head"><button class="back" data-back type="button">‹ Orqaga</button><h2 id="ptitle">O'yin</h2></div>
   <div class="top">
     <div class="stat"><b id="time">60</b><span>soniya</span></div>
     <div class="stat"><b id="score">0</b><span>ball</span></div>
@@ -438,6 +439,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--display);line-heigh
   }
   function newOrder(){
     var r=pickRecipe();
+    $('ptitle').textContent=st.mode==='chal'?'Challenge · '+(st.served+1)+'/8':'O\'yin';
     st.order=r;st.layers=[];
     $('oname').textContent=r.n;
     $('orecipe').textContent=recipeText(r);
@@ -452,6 +454,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--display);line-heigh
 
   function serve(){
     if(!st.run||!st.layers.length)return;
+    stop();
     var tgt={},got={},k;
     st.order.l.forEach(function(x){tgt[x[0]]=(tgt[x[0]]||0)+x[1];});
     st.layers.forEach(function(l){got[l.t]=(got[l.t]||0)+l.a;});
@@ -519,7 +522,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--display);line-heigh
   $('b-board').addEventListener('click',function(){show('board');});
   $('b-stat').addEventListener('click',function(){show('stat');});
   $('serve').addEventListener('click',serve);
-  $('clear').addEventListener('click',function(){if(st.run){st.layers=[];drawCup();}});
+  $('clear').addEventListener('click',function(){if(st.run){stop();st.layers=[];drawCup();}});
   $('again').addEventListener('click',function(){startGame(st.mode);});
   $('tomenu').addEventListener('click',function(){$('end').classList.remove('on');show('menu');});
 
